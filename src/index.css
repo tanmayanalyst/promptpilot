@@ -1,0 +1,510 @@
+@import "tailwindcss";
+
+@layer base {
+  :root,
+  :root[data-theme="dark"],
+  .dark {
+    --bg-obsidian: #09090B;
+    --bg-surface: #101014;
+    --bg-charcoal: #15151A;
+    --bg-container: #1B1B22;
+    --bg-container-high: #24242D;
+    --bg-container-highest: #2E2E38;
+    --primary-brown: #2B231D;
+    --earth-accent: #4A3B31;
+    --primary-tint: #DEC1AF;
+    --secondary-tint: #DEC1A6;
+    --on-surface: #EDEDF0;
+    --on-surface-variant: #A1A1AA;
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --border-subtle: rgba(255, 255, 255, 0.05);
+    --card-bg: #111115;
+    --input-bg: #0C0C0F;
+
+    /* Semantic Score Scale Variables (Dark) */
+    --score-danger-text: #FB7185;
+    --score-danger-bg: rgba(244, 63, 94, 0.14);
+    --score-danger-border: rgba(244, 63, 94, 0.28);
+
+    --score-warning-text: #FBBF24;
+    --score-warning-bg: rgba(245, 158, 11, 0.14);
+    --score-warning-border: rgba(245, 158, 11, 0.28);
+
+    --score-success-text: #34D399;
+    --score-success-bg: rgba(16, 185, 129, 0.14);
+    --score-success-border: rgba(16, 185, 129, 0.28);
+  }
+
+  :root[data-theme="light"],
+  .light {
+    --bg-obsidian: #F8F8F6;
+    --bg-surface: #EFECE6;
+    --bg-charcoal: #FFFFFF;
+    --bg-container: #F4EFEA;
+    --bg-container-high: #EAE3DA;
+    --bg-container-highest: #DFD7CC;
+    --primary-brown: #F4E9DF;
+    --earth-accent: #C7B09F;
+    --primary-tint: #6E4023;
+    --secondary-tint: #7C4927;
+    --on-surface: #18181B;
+    --on-surface-variant: #52525B;
+    --glass-border: rgba(0, 0, 0, 0.07);
+    --border-subtle: rgba(0, 0, 0, 0.05);
+    --card-bg: #FFFFFF;
+    --input-bg: #FFFFFF;
+
+    /* Semantic Score Scale Variables (Light) */
+    --score-danger-text: #BE123C;
+    --score-danger-bg: rgba(244, 63, 94, 0.10);
+    --score-danger-border: rgba(244, 63, 94, 0.20);
+
+    --score-warning-text: #B45309;
+    --score-warning-bg: rgba(245, 158, 11, 0.10);
+    --score-warning-border: rgba(245, 158, 11, 0.20);
+
+    --score-success-text: #047857;
+    --score-success-bg: rgba(16, 185, 129, 0.10);
+    --score-success-border: rgba(16, 185, 129, 0.20);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--bg-obsidian);
+    color: var(--on-surface);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Custom smooth scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+  .light ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.14);
+  }
+  .light ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Dedicated sandbox scroll container styles */
+.sandbox-output-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #5E4634 #131315;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sandbox-output-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sandbox-output-scroll::-webkit-scrollbar-track {
+  background: #131315;
+  border-radius: 8px;
+}
+
+.sandbox-output-scroll::-webkit-scrollbar-thumb {
+  background: #3D2B1F;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sandbox-output-scroll::-webkit-scrollbar-thumb:hover {
+  background: #5E4634;
+}
+
+.light .sandbox-output-scroll {
+  scrollbar-color: #CBB4A2 #EDE9E3;
+}
+
+.light .sandbox-output-scroll::-webkit-scrollbar-track {
+  background: #EDE9E3;
+}
+
+.light .sandbox-output-scroll::-webkit-scrollbar-thumb {
+  background: #CBB4A2;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   LIGHT THEME COMPLETE COLOR & CONTAINER MAPPINGS
+   ========================================================= */
+
+html.light,
+html[data-theme="light"],
+.light {
+  color-scheme: light;
+}
+
+html.light body,
+.light body {
+  background-color: #F8F8F6 !important;
+  color: #18181B !important;
+}
+
+/* Base Canvas & Main View Containers */
+.light .bg-\[\#09090B\],
+.light .bg-\[\#0E0E10\],
+.light [class*="bg-[#09090B]"],
+.light [class*="bg-[#0E0E10]"] {
+  background-color: #F8F8F6 !important;
+}
+
+/* Main Cards, Workspaces, and Modal Panels */
+.light .bg-\[\#111115\],
+.light .bg-\[\#141416\],
+.light .bg-\[\#161517\],
+.light .bg-\[\#18181A\],
+.light .bg-\[\#1C1B1D\],
+.light [class*="bg-[#111115]"],
+.light [class*="bg-[#141416]"],
+.light [class*="bg-[#161517]"],
+.light [class*="bg-[#18181A]"],
+.light [class*="bg-[#1C1B1D]"] {
+  background-color: #FFFFFF !important;
+}
+
+/* Inner Wells, Strategy Bar Wells, and Code/Pre Containers */
+.light .bg-\[\#0C0C0F\],
+.light .bg-\[\#101014\],
+.light [class*="bg-[#0C0C0F]"],
+.light [class*="bg-[#101014]"] {
+  background-color: #F4EFEA !important;
+}
+
+/* Elevated Containers, Pills & Secondary Buttons */
+.light .bg-\[\#121215\],
+.light .bg-\[\#131315\],
+.light .bg-\[\#15151A\],
+.light .bg-\[\#18181D\],
+.light .bg-\[\#1C1C22\],
+.light .bg-\[\#1E1E24\],
+.light .bg-\[\#201F21\],
+.light .bg-\[\#252427\],
+.light [class*="bg-[#121215]"],
+.light [class*="bg-[#131315]"],
+.light [class*="bg-[#15151A]"],
+.light [class*="bg-[#18181D]"],
+.light [class*="bg-[#1C1C22]"],
+.light [class*="bg-[#1E1E24]"],
+.light [class*="bg-[#201F21]"],
+.light [class*="bg-[#252427]"] {
+  background-color: #EFE9E1 !important;
+}
+
+.light .bg-\[\#2A2A2C\],
+.light .bg-\[\#2E2D30\],
+.light [class*="bg-[#2A2A2C]"],
+.light [class*="bg-[#2E2D30]"] {
+  background-color: #EAE3DA !important;
+}
+
+.light .bg-\[\#353437\],
+.light [class*="bg-[#353437]"] {
+  background-color: #DDD5CA !important;
+}
+
+/* Primary Accent & Active Pill Containers */
+.light .bg-\[\#1F1B17\],
+.light .bg-\[\#2B231D\],
+.light .bg-\[\#3D2B1F\],
+.light [class*="bg-[#1F1B17]"],
+.light [class*="bg-[#2B231D]"],
+.light [class*="bg-[#3D2B1F]"] {
+  background-color: #F2E6DC !important;
+  color: #7D4C2B !important;
+}
+
+.light .bg-\[\#1E1E20\],
+.light [class*="bg-[#1E1E20]"] {
+  background-color: #EAE3DA !important;
+}
+
+/* Gradients */
+.light [class*="from-[#2B231D]"],
+.light [class*="from-[#201A15]"] {
+  background: linear-gradient(135deg, #FBF8F4 0%, #F5ECE2 50%, #ECE1D4 100%) !important;
+  border-color: #DAC7B8 !important;
+}
+
+/* Inner non-modal black overlays */
+.light :not(.fixed)[class*="bg-black/40"],
+.light :not(.fixed)[class*="bg-black/50"],
+.light :not(.fixed)[class*="bg-black/30"],
+.light :not(.fixed)[class*="bg-black/20"],
+.light :not(.fixed)[class*="bg-black/10"] {
+  background-color: #EFE9E1 !important;
+  border-color: #DDD5CA !important;
+  color: #18181B !important;
+}
+
+/* Modal Fixed Scrims */
+.light .fixed.inset-0[class*="bg-black"],
+.light [class*="fixed inset-0 bg-black"] {
+  background-color: rgba(28, 26, 24, 0.45) !important;
+}
+
+/* =========================================================
+   PROVIDER BRAND ICONS & DIAGNOSTIC CHIPS (LIGHT)
+   ========================================================= */
+
+.light [class*="bg-indigo-950"] {
+  background-color: #EEF2FF !important;
+  color: #4338CA !important;
+  border-color: #C7D2FE !important;
+}
+
+.light [class*="bg-sky-950"] {
+  background-color: #F0F9FF !important;
+  color: #0369A1 !important;
+  border-color: #BAE6FD !important;
+}
+
+.light [class*="bg-purple-950"] {
+  background-color: #FAF5FF !important;
+  color: #7E22CE !important;
+  border-color: #E9D5FF !important;
+}
+
+.light [class*="bg-teal-950"] {
+  background-color: #F0FDFA !important;
+  color: #0F766E !important;
+  border-color: #99F6E4 !important;
+}
+
+.light [class*="bg-amber-950"] {
+  background-color: #FFFBEB !important;
+  color: #92400E !important;
+  border-color: #FDE68A !important;
+}
+
+.light [class*="bg-emerald-950"] {
+  background-color: #ECFDF5 !important;
+  color: #047857 !important;
+  border-color: #A7F3D0 !important;
+}
+
+.light [class*="bg-rose-950"] {
+  background-color: #FFF1F2 !important;
+  color: #9F1239 !important;
+  border-color: #FECDD3 !important;
+}
+
+/* =========================================================
+   TYPOGRAPHY & ACCENT TEXT COLORS (LIGHT)
+   ========================================================= */
+
+.light .text-white,
+.light .text-\[\#EDEDF0\],
+.light .text-\[\#E5E1E4\],
+.light [class*="text-[#EDEDF0]"],
+.light [class*="text-[#E5E1E4]"] {
+  color: #18181B !important;
+}
+
+.light .text-\[\#A1A1AA\],
+.light .text-\[\#D1C7BD\],
+.light .text-\[\#D2C4BC\],
+.light [class*="text-[#A1A1AA]"],
+.light [class*="text-[#D1C7BD]"],
+.light [class*="text-[#D2C4BC]"] {
+  color: #52525B !important;
+}
+
+.light .text-\[\#71717A\],
+.light .text-\[\#9B8E87\],
+.light .text-\[\#8A7D75\],
+.light [class*="text-[#71717A]"],
+.light [class*="text-[#9B8E87]"],
+.light [class*="text-[#8A7D75]"] {
+  color: #71717A !important;
+}
+
+.light .text-\[\#DEC1AF\],
+.light .text-\[\#DEC1A6\],
+.light [class*="text-[#DEC1AF]"],
+.light [class*="text-[#DEC1A6]"] {
+  color: #7D4C2B !important;
+}
+
+/* Status Text Colors */
+.light .text-emerald-400,
+.light .text-emerald-300,
+.light [class*="text-emerald-400"],
+.light [class*="text-emerald-300"] {
+  color: #047857 !important;
+}
+
+.light .text-amber-400,
+.light .text-amber-300,
+.light [class*="text-amber-400"],
+.light [class*="text-amber-300"] {
+  color: #B45309 !important;
+}
+
+.light .text-rose-400,
+.light .text-rose-300,
+.light [class*="text-rose-400"],
+.light [class*="text-rose-300"] {
+  color: #BE123C !important;
+}
+
+.light .text-teal-400,
+.light .text-teal-300,
+.light [class*="text-teal-400"],
+.light [class*="text-teal-300"] {
+  color: #0F766E !important;
+}
+
+.light .text-purple-400,
+.light [class*="text-purple-400"] {
+  color: #7E22CE !important;
+}
+
+.light .text-sky-400,
+.light [class*="text-sky-400"] {
+  color: #0284C7 !important;
+}
+
+/* =========================================================
+   BORDERS & INPUT CONTROLS (LIGHT)
+   ========================================================= */
+
+.light .border-white\/\[0\.04\],
+.light .border-white\/\[0\.06\],
+.light .border-white\/\[0\.07\],
+.light .border-white\/\[0\.08\],
+.light .border-white\/\[0\.12\],
+.light .border-white\/5,
+.light .border-white\/10,
+.light .border-white\/15,
+.light .border-white\/20,
+.light [class*="border-white/[0.04]"],
+.light [class*="border-white/[0.06]"],
+.light [class*="border-white/[0.07]"],
+.light [class*="border-white/[0.08]"],
+.light [class*="border-white/[0.12]"],
+.light [class*="border-white/5"],
+.light [class*="border-white/10"],
+.light [class*="border-white/15"],
+.light [class*="border-white/20"] {
+  border-color: #E4DFD7 !important;
+}
+
+.light .border-\[\#5E4634\],
+.light .border-\[\#4A3B31\],
+.light [class*="border-[#5E4634]"],
+.light [class*="border-[#4A3B31]"] {
+  border-color: #CBB4A2 !important;
+}
+
+.light [class*="border-[#DEC1AF]"] {
+  border-color: #D1BBAA !important;
+}
+
+.light input:not([type="checkbox"]):not([type="radio"]),
+.light select,
+.light textarea {
+  background-color: #FFFFFF !important;
+  border-color: #D8D2CA !important;
+  color: #18181B !important;
+}
+
+.light select option {
+  background-color: #FFFFFF !important;
+  color: #18181B !important;
+}
+
+.light input::placeholder,
+.light textarea::placeholder {
+  color: #A1A1AA !important;
+}
+
+/* Hover States in Light Mode */
+.light .hover\:bg-\[\#121215\]:hover,
+.light .hover\:bg-\[\#15151A\]:hover,
+.light .hover\:bg-\[\#18181A\]:hover,
+.light .hover\:bg-\[\#18181D\]:hover,
+.light .hover\:bg-\[\#1C1B1D\]:hover,
+.light .hover\:bg-\[\#1C1C22\]:hover,
+.light [class*="hover:bg-[#121215]"]:hover,
+.light [class*="hover:bg-[#15151A]"]:hover,
+.light [class*="hover:bg-[#18181A]"]:hover,
+.light [class*="hover:bg-[#18181D]"]:hover,
+.light [class*="hover:bg-[#1C1B1D]"]:hover,
+.light [class*="hover:bg-[#1C1C22]"]:hover {
+  background-color: #F4EFEA !important;
+}
+
+.light .hover\:bg-\[\#2E2D30\]:hover,
+.light .hover\:bg-\[\#353437\]:hover,
+.light [class*="hover:bg-[#2E2D30]"]:hover,
+.light [class*="hover:bg-[#353437]"]:hover {
+  background-color: #E5DFD6 !important;
+}
+
+.light .hover\:text-white:hover {
+  color: #18181B !important;
+}
+
+/* Glass Panels */
+.glass-panel {
+  background-color: var(--card-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-panel-subtle {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-input {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--on-surface);
+  transition: all 0.15s ease-in-out;
+}
+.glass-input:focus {
+  border-color: var(--primary-tint);
+  box-shadow: 0 0 0 1px rgba(222, 193, 175, 0.3);
+  outline: none;
+}
+
+/* =========================================================
+   SEMANTIC SCORE SCALE CLASSES
+   ========================================================= */
+
+.score-circle-danger {
+  color: var(--score-danger-text) !important;
+  background-color: var(--score-danger-bg) !important;
+  border-color: var(--score-danger-border) !important;
+}
+
+.score-circle-warning {
+  color: var(--score-warning-text) !important;
+  background-color: var(--score-warning-bg) !important;
+  border-color: var(--score-warning-border) !important;
+}
+
+.score-circle-success {
+  color: var(--score-success-text) !important;
+  background-color: var(--score-success-bg) !important;
+  border-color: var(--score-success-border) !important;
+}
+
