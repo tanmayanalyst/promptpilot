@@ -7,8 +7,7 @@ const app = express();
 app.use(express.json({ limit: '10mb' }));
 app.use(requestLogger);
 
-// Normalize incoming URL path for Vercel Serverless routing
-// Ensures /api/verify-key, /api/health, /verify-key, etc. all route correctly
+// Strip /api prefix if present so /api/health -> /health
 app.use((req, _res, next) => {
   if (req.url.startsWith('/api')) {
     req.url = req.url.replace(/^\/api/, '') || '/';
@@ -32,8 +31,10 @@ app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
   console.error('[Unhandled Vercel Serverless Error]', err);
   res.status(err.status || 500).json({
     error: err.message || 'Internal Server Error',
-    code: err.code || 'INTERNAL_ERROR',
+    code: 'INTERNAL_ERROR',
   });
 });
 
-export default app;
+export default function handler(req: any, res: any) {
+  return app(req, res);
+}
