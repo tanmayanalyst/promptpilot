@@ -1,6 +1,6 @@
 import express, { Request, Response, NextFunction } from 'express';
-import { apiRouter } from '../src/server/routes/apiRoutes';
-import { requestLogger } from '../src/server/middleware/logger';
+import { apiRouter } from './routes/apiRoutes';
+import { requestLogger } from './middleware/logger';
 
 const app = express();
 

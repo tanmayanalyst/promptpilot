@@ -1,4 +1,4 @@
-// api/index.ts
+// src/server/serverless.ts
 import express from "express";
 
 // src/server/routes/apiRoutes.ts
@@ -1873,7 +1873,7 @@ function requestLogger(req, res, next) {
   next();
 }
 
-// api/index.ts
+// src/server/serverless.ts
 var app = express();
 app.use(express.json({ limit: "10mb" }));
 app.use(requestLogger);
