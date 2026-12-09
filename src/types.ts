@@ -111,8 +111,6 @@ export interface OptimizePromptResponse {
   isUnclear?: boolean;
   clarityReason?: string;
   claritySuggestion?: string;
-  engine?: string; // e.g. 'local-offline' when the built-in local optimizer produced the result
-  fallbackReason?: string;
   scoreBreakdown?: {
     clarity?: number;
     specificity?: number;

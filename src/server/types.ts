@@ -52,7 +52,6 @@ export interface OptimizeResponse {
   category: string;
   model: string;
   engine?: string;
-  fallbackReason?: string;
   clarityReason?: string;
   claritySuggestion?: string;
 }

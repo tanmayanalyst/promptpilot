@@ -633,19 +633,6 @@ export const PromptOptimizerView: React.FC = () => {
           </div>
         )}
 
-        {/* Offline / Local Mode Banner — shown when Gemini was unavailable and the built-in local optimizer produced the result */}
-        {optimizationResult && optimizationResult.engine === 'local-offline' && (
-          <div className="bg-amber-950/40 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3 text-xs text-amber-200 animate-in fade-in duration-200">
-            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <p className="font-semibold text-amber-300">Offline / Local mode — Gemini unavailable (billing not enabled)</p>
-              <p className="leading-relaxed">
-                This result was produced by PromptPilot&apos;s built-in rule-based optimizer, not by Gemini. The Google Cloud project behind the server key has no billing and the Gemini free tier is not available for it. To restore live Gemini, enable billing at aistudio.google.com/billing or paste a working key in Settings.
-              </p>
-            </div>
-          </div>
-        )}
-
         {/* Results Area */}
         {optimizationResult && (
           <div ref={optimizationResultsRef} className="space-y-6 animate-in fade-in slide-in-from-bottom-3 duration-300 scroll-mt-6">
