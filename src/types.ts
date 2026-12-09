@@ -4,6 +4,7 @@ export type CategoryType = 'Coding' | 'Marketing' | 'Creative' | 'Business' | 'R
 
 export type ModelType = 
   | 'Gemini 3.7 Flash'
+  | 'Gemini 3.5 Flash Lite'
   | 'Gemini 3.1 Pro'
   | 'GPT-4o'
   | 'GPT-4'

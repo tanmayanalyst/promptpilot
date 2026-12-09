@@ -12,6 +12,7 @@ export interface ModelStatusInfo {
 
 export const ALL_MODELS: ModelType[] = [
   'Gemini 3.7 Flash',
+  'Gemini 3.5 Flash Lite',
   'Gemini 3.1 Pro',
   'GPT-4o',
   'GPT-4',
