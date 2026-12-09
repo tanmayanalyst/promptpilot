@@ -7,6 +7,7 @@ import {
   formatApiError,
 } from './geminiService';
 import { checkPromptClarity } from './promptClarityService';
+import { optimizeLocally } from './localOptimizerService';
 import { OptimizeRequest, OptimizeResponse } from '../types';
 
 export type OptimizationMode = 'standard' | 'reasoning' | 'structured' | 'few-shot' | 'security';
@@ -151,17 +152,45 @@ ${customInstructions ? `- Custom User Directives: ${customInstructions}` : ''}
 
 Remember to respond with ONLY a single valid JSON object conforming to the required schema.`;
 
-  const result = await generateWithFallback(
-    ai,
-    {
-      contents: optimizationPrompt,
-      systemInstruction: getSystemInstruction(mode),
-      temperature: 0.2,
-      maxOutputTokens: 2500,
-      responseMimeType: 'application/json',
-    },
-    preferredModels
-  );
+  // 2. Gemini call — on a provider-side block (billing / free-tier unavailable,
+  // quota, permission), fall back to the built-in local optimizer so Optimise
+  // never dies visibly. The local result is labelled engine: 'local-offline'.
+  let result: { text: string; modelUsed: string; response: any };
+  try {
+    result = await generateWithFallback(
+      ai,
+      {
+        contents: optimizationPrompt,
+        systemInstruction: getSystemInstruction(mode),
+        temperature: 0.2,
+        maxOutputTokens: 2500,
+        responseMimeType: 'application/json',
+      },
+      preferredModels
+    );
+  } catch (err: any) {
+    const formatted = formatApiError(err);
+    const combined = `${formatted.message} ${err?.message || ''}`.toLowerCase();
+    const isProviderBlock =
+      formatted.code === 'BILLING_REQUIRED' ||
+      formatted.code === 'PERMISSION_DENIED' ||
+      formatted.code === 'RATE_LIMITED' ||
+      err?.status === 403 ||
+      err?.status === 429 ||
+      combined.includes('billing') ||
+      combined.includes('free tier') ||
+      combined.includes('quota') ||
+      combined.includes('resource_exhausted') ||
+      combined.includes('permission_denied');
+    if (isProviderBlock) {
+      console.warn('[Optimization] Gemini unavailable, using local offline optimizer:', formatted.message);
+      return optimizeLocally(
+        { prompt, category, targetModel, goal, customInstructions, mode },
+        formatted.message
+      );
+    }
+    throw err;
+  }
 
   const outputText = result.text.trim();
   let parsedData: any = {};
